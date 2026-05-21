@@ -7,6 +7,7 @@ let currentWorkflowStep = 1;
 let tqList = []; // TQ items
 let projectList = []; // Loaded projects catalog list
 let currentProjectId = 'ctgu'; // Active project ID
+let projectTqs = {}; // Map to store active TQs for each project ID
 
 // Default Initial TQs based on CTGU PDF Conflicts
 const DEFAULT_TQS = [
@@ -38,6 +39,7 @@ const DEFAULT_TQS = [
 
 // Initialize TQ list
 tqList = [...DEFAULT_TQS];
+projectTqs['ctgu'] = [...DEFAULT_TQS];
 
 // Subsystem definitions with FontAwesome Icons
 const SUBSYSTEM_META = {
@@ -103,6 +105,9 @@ function setupProjectSelector() {
     if (!selector) return;
     
     selector.addEventListener('change', async (e) => {
+        if (currentProjectId) {
+            projectTqs[currentProjectId] = [...tqList];
+        }
         currentProjectId = e.target.value;
         await loadProjectData(currentProjectId);
     });
@@ -123,13 +128,13 @@ async function loadProjectCatalog() {
             }
         } catch (e) {
             console.warn("Catalog fetch failed, falling back offline.", e);
-            projectList = [
+            projectList = typeof PROJECTS_CATALOG !== 'undefined' ? PROJECTS_CATALOG : [
                 { id: 'ctgu', name: "CTGU 150 TPD CO2 to Urea Project" },
                 { id: 'ctgu_150_tpd_urea', name: "CTGU 150 TPD Urea (Scanned)" }
             ];
         }
     } else {
-        projectList = [
+        projectList = typeof PROJECTS_CATALOG !== 'undefined' ? PROJECTS_CATALOG : [
             { id: 'ctgu', name: "CTGU 150 TPD CO2 to Urea Project" },
             { id: 'ctgu_150_tpd_urea', name: "CTGU 150 TPD Urea (Scanned)" }
         ];
@@ -171,8 +176,21 @@ async function loadProjectData(projectId) {
         await loadOfflineProjectData(projectId);
     }
     
+    // Load project-specific TQs: check cache first, then active database, then fallback
+    if (projectTqs[projectId]) {
+        tqList = [...projectTqs[projectId]];
+    } else if (db && db.tqs && db.tqs.length > 0) {
+        tqList = [...db.tqs];
+    } else if (projectId === 'ctgu') {
+        tqList = [...DEFAULT_TQS];
+    } else {
+        tqList = [];
+    }
+    
     updateHeader();
     renderWiki();
+    renderTQs();
+    setupChallenges();
 }
 
 // Load offline fallback data
@@ -456,6 +474,9 @@ function triggerScan() {
         .then(data => {
             console.log("Live scan succeeded:", data);
             if (data.project_id) {
+                if (currentProjectId) {
+                    projectTqs[currentProjectId] = [...tqList];
+                }
                 currentProjectId = data.project_id;
             }
         })
@@ -478,6 +499,15 @@ function triggerScan() {
             if (log.pct === 100) {
                 setTimeout(async () => {
                     if (serverOnline) {
+                        await loadProjectCatalog();
+                        await loadProjectData(currentProjectId);
+                    } else {
+                        const targetId = sanitizeId(projName);
+                        if (currentProjectId) {
+                            projectTqs[currentProjectId] = [...tqList];
+                        }
+                        currentProjectId = targetId;
+                        await reloadProjectsCatalogScript();
                         await loadProjectCatalog();
                         await loadProjectData(currentProjectId);
                     }
@@ -609,7 +639,10 @@ function setupChallenges() {
     
     container.innerHTML = '';
     
-    CHALLENGES_META.forEach(ch => {
+    // Read challenges from loaded project DB or fall back to static CHALLENGES_META
+    const challenges = (db && db.challenges && db.challenges.length > 0) ? db.challenges : CHALLENGES_META;
+    
+    challenges.forEach(ch => {
         const item = document.createElement('div');
         item.className = 'challenge-item';
         item.innerHTML = `
@@ -620,11 +653,11 @@ function setupChallenges() {
             <div class="challenge-body">
                 <div>
                     <span class="challenge-section-title">Challenge Description</span>
-                    <p style="margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);">${ch.desc}</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);">${ch.desc || ch.description}</p>
                 </div>
                 <div>
                     <span class="challenge-section-title">Live Spec Reference</span>
-                    <p style="margin-top: 0.5rem; font-size: 0.85rem; font-family: monospace; color: var(--accent-purple);">${ch.spec}</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem; font-family: monospace; color: var(--accent-purple);">${ch.spec || 'No spec reference listed'}</p>
                 </div>
                 <div class="challenge-mitigation">
                     <span class="challenge-section-title" style="color: #6ee7b7;">Agent Mitigation Strategy</span>
@@ -788,4 +821,24 @@ function clientSideCSVDownload() {
     document.body.appendChild(link);
     link.click();
     link.remove();
+}
+
+// Offline utility functions
+function sanitizeId(name) {
+    let s = name.replace(/[^a-zA-Z0-9\s-]/g, '').trim().toLowerCase();
+    return s.replace(/[\s-]+/g, '_');
+}
+
+function reloadProjectsCatalogScript() {
+    return new Promise((resolve) => {
+        const oldScript = document.getElementById('dynamicProjectsCatalog');
+        if (oldScript) oldScript.remove();
+        
+        const script = document.createElement('script');
+        script.id = 'dynamicProjectsCatalog';
+        script.src = 'projects_catalog.js';
+        script.onload = () => resolve();
+        script.onerror = () => resolve();
+        document.body.appendChild(script);
+    });
 }

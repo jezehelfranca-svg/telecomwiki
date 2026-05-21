@@ -2128,6 +2128,32 @@
       "mitigation": "The agent audits all field devices (CCTV cameras, PAGA speakers, telephones) against the plant hazardous area classification map."
     }
   ],
+  "tqs": [
+    {
+      "id": 1,
+      "subsystem": "CCTV",
+      "docRef": "6-52-0090 Rev. 2",
+      "clause": "Page 8, Clause 2.1(c)",
+      "description": "Specification requires NVR sizing to meet storage requirements in datasheets. However, Part B2 page 243 calls for 30 days storage, whereas Part B3 page 208 calls for 90 days storage. Please clarify the correct video recording history duration.",
+      "proposal": "Bidder proposes to design and size the NVR storage capacity for 90 days of continuous recording at 25 fps, 1080p resolution, to ensure compliance with the highest standard specified."
+    },
+    {
+      "id": 2,
+      "subsystem": "CCTV",
+      "docRef": "Part_B2 Spec / CCTV",
+      "clause": "Page 244 (CCTV Wash)",
+      "description": "Specification mandates permanent service water piping and spray installation for CCTV camera housing wash. However, there is no corresponding piping hook-up or valve allocated in the Utility / Piping scope of work. Please clarify the interface boundary.",
+      "proposal": "Bidder proposes that the EPC contractor shall bring service water connection (1/2\" header) to within 1 meter of each camera shelter pedestal, and Telecom vendor shall provide the final tubing and solenoid wash valves."
+    },
+    {
+      "id": 3,
+      "subsystem": "Network",
+      "docRef": "6-52-0055 / 6-52-0090",
+      "clause": "Part_B2 Page 239 / Page 243",
+      "description": "OT Cyber Security specification requires IEC 62443 compliance for all Level 1/2 systems. CCTV spec calls for STQC certified cameras but does not define integration boundaries or firewall requirements between CCTV network and DCS network.",
+      "proposal": "Bidder proposes to provide a managed Level-3 firewall at the Telecom-DCS network demarcation boundary to block unauthorized traffic and comply with the segregation rules of IEC 62443-3-3."
+    }
+  ],
   "workflows": [
     {
       "step": 1,

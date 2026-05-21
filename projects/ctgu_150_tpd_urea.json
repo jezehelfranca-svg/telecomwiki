@@ -176,7 +176,7 @@
         {
           "file": "Part_B7_Technical_Specification_CO2_Urea_4001_5000.pdf",
           "page": "338",
-          "matched": "security, cctv, telecom, telecommunication",
+          "matched": "security, telecommunication, telecom, cctv",
           "context": "Circuit Television (CCTV) System designed for reliable, effective and optimum monitoring | 62443 \tSecurity for Industrial Automation and Control System | ITU-T International Telecommunication Union—Telecommunication"
         },
         {
@@ -200,7 +200,7 @@
         {
           "file": "Part_B7_Technical_Specification_CO2_Urea_4001_5000.pdf",
           "page": "342",
-          "matched": "lan/wan, cctv",
+          "matched": "cctv, lan/wan",
           "context": "CCTV System cabinet | The CCTV system shall be IP based system based on IP cameras. | Network: IEEE802.3, 10/100Base T Ethernet (RJ45) for LAN/WAN,"
         },
         {
@@ -236,7 +236,7 @@
         {
           "file": "Part_B7_Technical_Specification_CO2_Urea_4001_5000.pdf",
           "page": "348",
-          "matched": "lan/wan, access control, cctv",
+          "matched": "access control, cctv, lan/wan",
           "context": "the LAN/WAN environment, if required. The operator shall be able to export | The System must support integration with Access Control System, Fire-Alarm Systems | The Video Recording & Management Software of the CCTV Surveillance System"
         },
         {
@@ -260,7 +260,7 @@
         {
           "file": "Part_B7_Technical_Specification_CO2_Urea_4001_5000.pdf",
           "page": "352",
-          "matched": "network switch, access control, security, cctv",
+          "matched": "access control, security, network switch, cctv",
           "context": "Whenever the Fibre optic cables for the CCTV System are in Purchaser's scope of | Network Switch | The network switch used for the CCTV system shall conform to the following specification"
         },
         {
@@ -501,7 +501,7 @@
         {
           "file": "Part_B8_Technical_Specification_CO2_Urea_5001_6000.pdf",
           "page": "753",
-          "matched": "radio, telephone",
+          "matched": "telephone, radio",
           "context": "shall be provided on the intercom stations located in control/radio room. These handset | A telephone interface shall be provided to allow user to access the system via telephone"
         },
         {
@@ -914,13 +914,13 @@
         {
           "file": "Part_B2_Technical_Specification_CO2-Urea_501_1000.pdf",
           "page": "239",
-          "matched": "cybersecurity, security",
+          "matched": "security, cybersecurity",
           "context": "cum SOE Station. Cybersecurity requirements as per Standard specifications for DCS | (6-52-0055) and Job Specification for OT Cyber Security (B773-000-16-51-SP-0001)"
         },
         {
           "file": "Part_B7_Technical_Specification_CO2_Urea_4001_5000.pdf",
           "page": "146",
-          "matched": "cybersecurity, intrusion detection, security",
+          "matched": "security, cybersecurity, intrusion detection",
           "context": "security such as firewall. | 5.1.11.1 The system shall have incorporated a fool proof system security feature in its design which | ransomware and works through integrated antivirus, fire wall and intrusion detection for the"
         }
       ],
@@ -965,32 +965,87 @@
     {
       "id": "pdf_tables",
       "title": "Complex PDF Layout & Schema Tables",
+      "spec": "Part_A_Technical_Specification_150_TPD_CO2_To_Urea.pdf Page 9",
       "description": "Bidding documents contain complex wiring scheds, camera layout sheets, and PAGA coverage maps in tables. Standard text parsers split cells and lose column alignments.",
       "mitigation": "Reviewer uses visual page coordinate grids and cell boundary maps during PyMuPDF scanning to preserve row association."
     },
     {
       "id": "scattered_requirements",
       "title": "Cross-System Requirement Scattering",
+      "spec": "Scattered across 11 files",
       "description": "Cabling requirements are often detailed in civil/electrical files, cyber certifications in PLC/DCS guidelines, and alarm beacons under fire-safety codes, scattering telecom specs.",
       "mitigation": "Run multi-document semantic scanning referencing cable ducts, UPS feeds, and instrument panels back to a master telecom interface chart."
     },
     {
       "id": "ambiguous_verbs",
       "title": "Vague Wording & Compliance Ambiguities",
+      "spec": "Part_B1_Technical_Specification_CO2_Urea_1_500.pdf Page 379",
       "description": "Frequent phrases like 'as approved by engineer' or 'contractor shall provide as required' introduce significant scope and pricing uncertainty.",
       "mitigation": "Flag non-committal auxiliary verbs to raise pre-bid Technical Queries (TQs) requesting exact brands, models, and counts."
     },
     {
       "id": "cybersecurity_gap",
       "title": "IT/OT Segregation & Cybersecurity Gaps",
+      "spec": "Part_A_Technical_Specification_150_TPD_CO2_To_Urea.pdf Page 9",
       "description": "Cybersecurity compliance is mandated, but boundary responsibility between DCS switches, corporate firewalls, and telecom networks is frequently omitted.",
       "mitigation": "Draft explicit network interface boundary matrixes to define clear vendor scopes at DMZ junction interfaces."
     },
     {
       "id": "hazardous_areas",
       "title": "Hazardous Area & Ex-Proof Certifications",
+      "spec": "Part_B3_Technical_Specification_CO2_Urea_1001_2000.pdf Page 208",
       "description": "Plant areas dictate strict flameproof classifications (Ex d / Ex ia). Bids are rejected if cameras or telephones lack matching local regulatory certification (e.g. PESO for India).",
       "mitigation": "Audit every field item against the official project hazardous zone drawings prior to vendor selection."
+    }
+  ],
+  "tqs": [
+    {
+      "id": 1,
+      "subsystem": "CCTV",
+      "docRef": "Part_B3_Technical_Specification_CO2_Urea_1001_2000.pdf",
+      "clause": "Page 208",
+      "description": "Specification contains conflicting requirements for CCTV video recording history. Please clarify whether NVR storage must be sized for 30 days or 90 days retention.",
+      "proposal": "Bidder proposes to design the NVR storage capacity for 90 days of continuous recording at 1080p, 25fps, H.265 to ensure compliance with the highest standards."
+    },
+    {
+      "id": 2,
+      "subsystem": "Network",
+      "docRef": "Part_B1_Technical_Specification_CO2_Urea_1_500.pdf",
+      "clause": "Page 379",
+      "description": "Specification clause states: 'communication network as required, security guards and fencing arrangement of...'. This uses non-committal phrasing ('as required' / 'as approved'). Please clarify the exact scope and quantities required.",
+      "proposal": "Bidder proposes to provide the standard system design as per engineering guidelines and requests owner to freeze specific counts during bid clarification."
+    },
+    {
+      "id": 3,
+      "subsystem": "Cabling",
+      "docRef": "Part_B8_Technical_Specification_CO2_Urea_5001_6000.pdf",
+      "clause": "Page 994",
+      "description": "Specification clause states: '7.4.21 Telephone wiring/ sockets and LAN wiring/ sockets (as required) shall be provided in plant...'. This uses non-committal phrasing ('as required' / 'as approved'). Please clarify the exact scope and quantities required.",
+      "proposal": "Bidder proposes to provide the standard system design as per engineering guidelines and requests owner to freeze specific counts during bid clarification."
+    },
+    {
+      "id": 4,
+      "subsystem": "Cabling",
+      "docRef": "Part_B7_Technical_Specification_CO2_Urea_4001_5000.pdf",
+      "clause": "Page 344",
+      "description": "Specification clause states: 'For CCTV cameras required in hazardous area, shall be certified Ex'd' models of | the CCTV camera manufacturers themselv...'. This uses non-committal phrasing ('as required' / 'as approved'). Please clarify the exact scope and quantities required.",
+      "proposal": "Bidder proposes to provide the standard system design as per engineering guidelines and requests owner to freeze specific counts during bid clarification."
+    },
+    {
+      "id": 5,
+      "subsystem": "Network",
+      "docRef": "Part_A_Technical_Specification_150_TPD_CO2_To_Urea.pdf",
+      "clause": "Page 9",
+      "description": "Cybersecurity compliance is mandated, but demarcation firewalls and network interface scopes between Telecom switches and the DCS control systems are not defined.",
+      "proposal": "Bidder proposes to configure a demilitarized zone (DMZ) with a managed Level-3 firewall at the interface junction boundary."
+    },
+    {
+      "id": 6,
+      "subsystem": "CCTV",
+      "docRef": "Part_B3_Technical_Specification_CO2_Urea_1001_2000.pdf",
+      "clause": "Page 208",
+      "description": "Equipment must carry flameproof/explosion-proof tags. Please clarify if local regulatory certifications (e.g. PESO for India, ATEX for Europe) are mandatory for all field items.",
+      "proposal": "Bidder proposes to supply ATEX/IECEx certified cameras and telephones, and will coordinate local approvals if required."
     }
   ],
   "workflows": [

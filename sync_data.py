@@ -47,6 +47,22 @@ def sync_projects():
         except Exception as e:
             print(f"[!] Error syncing {f_name}: {e}")
             
+    # Synchronize the project catalog
+    catalog_json_path = os.path.join(PROJECTS_DIR, "projects.json")
+    if os.path.exists(catalog_json_path):
+        catalog_js_path = os.path.join(STATIC_DIR, "projects_catalog.js")
+        try:
+            with open(catalog_json_path, 'r', encoding='utf-8') as f:
+                catalog_data = json.load(f)
+            with open(catalog_js_path, 'w', encoding='utf-8') as f:
+                f.write("// Fallback projects catalog database\n")
+                f.write("const PROJECTS_CATALOG = ")
+                json.dump(catalog_data, f, indent=2, ensure_ascii=False)
+                f.write(";\n")
+            print(f"[+] Synchronized catalog: {catalog_json_path} -> {catalog_js_path}")
+        except Exception as e:
+            print(f"[!] Error syncing catalog: {e}")
+            
     print("[*] Synchronization completed successfully!")
 
 if __name__ == "__main__":
